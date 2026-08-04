@@ -1,0 +1,113 @@
+simulation:
+  headless: false
+  physics_hz: 60
+  rendering_hz: 30
+  control_hz: 20
+
+scene:
+  usd_path: /home/user/tsk/simplermodel/cokeOndrawer.usd
+
+robot:
+  prim_path: /World/Franka
+  name: franka
+
+  initial_arm_joint_positions:
+    - 0.0
+    - -0.785
+    - 0.0
+    - -2.356
+    - 0.0
+    - 1.571
+    - 0.785
+
+  initial_finger_joint_positions:
+    - 0.04
+    - 0.04
+
+object:
+  prim_path: /World/CokeCan
+  name: coke_can
+  usd_path: /home/user/isaacsim/IsaacSimplerEnv/assets/coke_can/coke_can.usd
+
+  orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+  scale:
+    - 1.0
+    - 1.0
+    - 1.0
+
+  mass: 0.35
+
+  physics_material:
+    prim_path: /World/PhysicsMaterials/CokeCanMaterial
+    static_friction: 2.0
+    dynamic_friction: 2.0
+    restitution: 0.0
+
+  spawn:
+    surface_prim_path: /World/mk_station2
+    seed: 0
+
+  
+    x_range:
+      - 0.03
+      - 0.13
+
+    y_range:
+      - -0.12
+      - -0.03
+
+    surface_top_z: null
+
+    usable_fraction_xy:
+      - 0.55
+      - 0.55
+
+    margin_xy:
+      - 0.03
+      - 0.03
+
+    z_clearance: 0.005
+
+    random_yaw_deg:
+      - 0.0
+      - 0.0
+
+    orientation_probe_height: 0.30
+    settle_steps: 20
+
+blue_bottle:
+  prim_path: /World/BlueBottle
+  name: blue_bottle
+  usd_path: /home/user/tsk/simplermodel/BlueBottle.usd
+
+  orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+  scale:
+    - 1.0
+    - 1.0
+    - 1.0
+
+  mass: 0.25
+
+  position_xy:
+    - -0.08
+    - 0.08
+
+  z_clearance: 0.005
+
+task:
+  name: lift_can
+  instruction: Pick up the upright coke can
+  max_steps: 500
+
+
+  success_height_delta: 0.04
